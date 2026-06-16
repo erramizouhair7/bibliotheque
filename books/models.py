@@ -17,6 +17,10 @@ class Book(models.Model):
     available_copies = models.PositiveIntegerField(default=1)
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, related_name="books")
     created_at = models.DateTimeField(auto_now_add=True)
-
+    image = models.ImageField(
+    upload_to='books/',
+    blank=True,
+    null=True
+)
     def __str__(self):
         return self.title
